@@ -12,14 +12,14 @@ lazy val microservice = Project(appName, file("."))
   .enablePlugins(play.sbt.PlayScala, SbtDistributablesPlugin)
   .disablePlugins(
     JUnitXmlReportPlugin
-  ) //Required to prevent https://github.com/scalatest/scalatest/issues/1427
+  ) // Required to prevent https://github.com/scalatest/scalatest/issues/1427
   .settings(inThisBuild(buildSettings))
   .settings(scalacSettings)
   .settings(scoverageSettings)
   .settings(
     PlayKeys.playDefaultPort := 10207,
-    semanticdbEnabled := true,
-    semanticdbVersion := scalafixSemanticdb.revision,
+    semanticdbEnabled        := true,
+    semanticdbVersion        := scalafixSemanticdb.revision,
     libraryDependencies ++= AppDependencies.compile ++ AppDependencies.test,
     RoutesKeys.routesImport ++= Seq(
       "models.values._",
@@ -67,10 +67,10 @@ lazy val scalacSettings = Def.settings(
 )
 
 lazy val scoverageSettings = Def.settings(
-  Test / parallelExecution := false,
+  Test / parallelExecution               := false,
   ScoverageKeys.coverageMinimumStmtTotal := 90,
-  ScoverageKeys.coverageFailOnMinimum := true,
-  ScoverageKeys.coverageHighlighting := true,
+  ScoverageKeys.coverageFailOnMinimum    := true,
+  ScoverageKeys.coverageHighlighting     := true,
   ScoverageKeys.coverageExcludedPackages := Seq(
     "<empty>",
     "Reverse.*",
